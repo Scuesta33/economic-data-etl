@@ -103,12 +103,12 @@ def guardar_salmon_postgres(datos):
 
     # 1. Abrimos la conexión
     conexion = psycopg.connect(
-        host="localhost",
-        port=5433,
-        dbname="salmon_data",
-        user="postgres",
-        password=password
-    )
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "5433")),
+    dbname=os.getenv("DB_NAME", "salmon_data"),
+    user=os.getenv("DB_USER", "postgres"),
+    password=password
+)
 
     try:
         # 2. Creamos el cursor

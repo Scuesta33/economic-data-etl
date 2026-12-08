@@ -11,6 +11,14 @@ services:
     volumes:
       - salmon_postgres_data:/var/lib/postgresql
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-
+  etl:
+    build: .
+    container_name: salmon_etl
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: salmon_data
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
 volumes:
   salmon_postgres_data:
