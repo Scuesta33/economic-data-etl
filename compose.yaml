@@ -11,6 +11,12 @@ services:
     volumes:
       - salmon_postgres_data:/var/lib/postgresql
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d salmon_data"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   etl:
     build: .
     container_name: salmon_etl
@@ -20,5 +26,11 @@ services:
       DB_NAME: salmon_data
       DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data/processed:/app/data/processed
+      - ./logs:/app/logs
 volumes:
   salmon_postgres_data:
